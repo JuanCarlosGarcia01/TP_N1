@@ -8,6 +8,7 @@
     --font-titles: 'Cinzel', serif;
     --font-text: 'Roboto', sans-serif;
 }
+
 * {
     margin: 0;
     padding: 0;
@@ -25,4 +26,36 @@ h1, h2, h3 {
     font-family: var(--font-titles);
     color: var(--primary-color);
     margin-bottom: 15px;
+}
+
+header {
+    text-align: center;
+    padding: 40px 20px;
+    background: linear-gradient(to bottom, #041427, var(--bg-color));
+    border-bottom: 2px solid var(--primary-color);
+}
+
+nav {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    padding: 15px;
+    background-color: var(--card-bg);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.5);
+}
+
+nav a {
+    color: var(--primary-color);
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 1.1rem;
+    transition: color 0.3s ease, transform 0.3s ease;
+}
+
+nav a:hover {
+    color: var(--primary-hover);
+    transform: scale(1.1);
 }
