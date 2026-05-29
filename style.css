@@ -9,9 +9,6 @@
     --font-text: 'Roboto', sans-serif;
 }
 
-/* =========================================
-   MODELO DE CAJAS Y RESET
-   ========================================= */
 * {
     margin: 0;
     padding: 0;
@@ -31,9 +28,6 @@ h1, h2, h3 {
     margin-bottom: 15px;
 }
 
-/* =========================================
-   HEADER Y NAVEGACIÓN (FLEXBOX)
-   ========================================= */
 header {
     text-align: center;
     padding: 40px 20px;
@@ -66,9 +60,6 @@ nav a:hover {
     transform: scale(1.1);
 }
 
-/* =========================================
-   LAYOUT PRINCIPAL Y TARJETAS
-   ========================================= */
 main {
     max-width: 1200px;
     margin: 40px auto;
@@ -92,9 +83,6 @@ main {
     box-shadow: 0 8px 20px rgba(200, 170, 110, 0.2);
 }
 
-/* =========================================
-   GRID Y ELEMENTOS INTERNOS
-   ========================================= */
 .grid-container {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -148,9 +136,6 @@ ul, ol {
     background-color: #0ac8e5;
 }
 
-/* =========================================
-   FORMULARIO (GRID)
-   ========================================= */
 .form-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -192,4 +177,26 @@ input, textarea {
 .btn-submit:hover {
     background-color: var(--primary-hover);
     transform: scale(1.02);
+}
+
+@media (max-width: 768px) {
+    .grid-container, .form-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    nav {
+        flex-direction: column;
+        align-items: center;
+        gap: 15px;
+    }
+    
+    h1 {
+        font-size: 1.5rem;
+    }
+    
+    .card {
+        padding: 15px;
+    }
 }
