@@ -118,3 +118,37 @@ function resaltarTarjeta(evento) {
 function quitarResaltado(evento) {
   evento.currentTarget.classList.remove("tarjeta-resaltada");
 }
+function crearMensajeFormulario() {
+  mensajeFormulario = document.createElement("p");
+  mensajeFormulario.id = "mensaje-formulario";
+  formularioContacto.appendChild(mensajeFormulario);
+}
+function validarFormulario(evento) {
+  evento.preventDefault();
+
+  const nombre = document.getElementById("nombre").value.trim();
+  const email = document.getElementById("email").value.trim();
+  const mensaje = document.getElementById("mensaje").value.trim();
+
+  try {
+    if (nombre === "" || email === "" || mensaje === "") {
+      throw new Error("Todos los campos son obligatorios. Completá el formulario antes de enviarlo.");
+    }
+
+    const patronEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!patronEmail.test(email)) {
+      throw new Error("El correo electrónico ingresado no es válido.");
+    }
+    
+    mostrarMensaje(mensajeFormulario, `¡Gracias ${nombre}! Tu mensaje fue enviado correctamente.`, "exito");
+    formularioContacto.reset();
+  } catch (error) {
+    mostrarMensaje(mensajeFormulario, error.message, "error");
+  }
+}
+
+function mostrarMensaje(elemento, texto, tipo) {
+  elemento.textContent = texto;
+  elemento.classList.remove("mensaje-exito", "mensaje-error");
+  elemento.classList.add(tipo === "exito" ? "mensaje-exito" : "mensaje-error");
+}
