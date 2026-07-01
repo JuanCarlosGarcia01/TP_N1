@@ -200,3 +200,26 @@ input, textarea {
         padding: 15px;
     }
 }
+.tarjeta-resaltada {
+  transform: scale(1.02);
+  box-shadow: 0 0 12px rgba(0, 0, 0, 0.35);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+#btn-toggle-herramientas {
+  margin-top: 1rem;
+  padding: 0.5rem 1rem;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  background-color: #444;
+  color: #fff;
+}
+
+#btn-toggle-herramientas:hover {
+  background-color: #666;
+}
+
+.oculto {
+  display: none;
+}
