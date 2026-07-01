@@ -223,3 +223,15 @@ input, textarea {
 .oculto {
   display: none;
 }
+#mensaje-formulario {
+  margin-top: 0.75rem;
+  font-weight: bold;
+}
+
+.mensaje-exito {
+  color: #1a7f37;
+}
+
+.mensaje-error {
+  color: #c0392b;
+}
